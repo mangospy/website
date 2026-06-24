@@ -6,3 +6,4 @@ obj/
 *.cache
 Dockerfile.*
 Website/wwwroot/uploads/
+Website/App_Data/
