@@ -1,0 +1,24 @@
+@{
+	ViewData["Title"] = "Preview Not Available";
+	var fileName = ViewBag.FileName as string ?? "File";
+	var controllerName = ViewBag.ControllerName as string ?? "Documents";
+	var downloadId = ViewBag.DownloadId;
+}
+
+<div class="row justify-content-center mt-4">
+	<div class="col-md-8">
+		<div class="card shadow-sm">
+			<div class="card-body">
+				<h4>Preview Not Available</h4>
+				<p class="mb-3">
+					This file type cannot be previewed in browser: <strong>@fileName</strong>.
+				</p>
+				<p class="text-muted mb-3">
+					For DOC/DOCX preview, install LibreOffice and ensure <code>soffice</code> is available in PATH.
+				</p>
+				<a class="btn btn-primary" asp-controller="@controllerName" asp-action="Download" asp-route-id="@downloadId">Download File</a>
+				<a class="btn btn-outline-secondary ms-2" asp-controller="@controllerName" asp-action="Index">Back</a>
+			</div>
+		</div>
+	</div>
+</div>

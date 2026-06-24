@@ -1,0 +1,54 @@
+@model Website.Models.ViewModels.DashboardStatsViewModel
+@{
+	ViewData["Title"] = "Database";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+	<h2>Database Monitoring</h2>
+	<a class="btn btn-outline-secondary" asp-controller="Dashboard" asp-action="Index">Back to Dashboard</a>
+</div>
+
+<div class="row g-3">
+	<div class="col-lg-6">
+		<div class="card shadow-sm">
+			<div class="card-header">Recent Uploads</div>
+			<div class="card-body">
+				<table class="table table-sm">
+					<thead><tr><th>Type</th><th>Title</th><th>Project</th><th>Time</th></tr></thead>
+					<tbody>
+					@foreach (var item in Model.RecentUploads)
+					{
+						<tr>
+							<td>@item.Type</td>
+							<td>@item.Title</td>
+							<td>@item.ProjectName</td>
+							<td>@item.UploadedAtUtc.ToLocalTime()</td>
+						</tr>
+					}
+					</tbody>
+				</table>
+			</div>
+		</div>
+	</div>
+	<div class="col-lg-6">
+		<div class="card shadow-sm">
+			<div class="card-header">Recent Activities</div>
+			<div class="card-body">
+				<table class="table table-sm">
+					<thead><tr><th>User</th><th>Action</th><th>Entity</th><th>Time</th></tr></thead>
+					<tbody>
+					@foreach (var item in Model.RecentActivities)
+					{
+						<tr>
+							<td>@(item.User?.Email ?? item.UserId)</td>
+							<td>@item.Action</td>
+							<td>@item.EntityType</td>
+							<td>@item.OccurredAtUtc.ToLocalTime()</td>
+						</tr>
+					}
+					</tbody>
+				</table>
+			</div>
+		</div>
+	</div>
+</div>

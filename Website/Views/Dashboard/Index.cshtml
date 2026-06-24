@@ -1,0 +1,64 @@
+@model Website.Models.ViewModels.DashboardStatsViewModel
+@{
+	ViewData["Title"] = "Dashboard";
+	var isUserOnly = User.IsInRole("User") && !User.IsInRole("Admin") && !User.IsInRole("SuperAdmin");
+}
+
+<div class="hero-strip mb-4">
+	<h3>Welcome! What would you like to manage today?</h3>
+	<p>Use quick actions to open projects, uploads, and administration modules.</p>
+</div>
+
+@if (!isUserOnly)
+{
+	<div class="row g-3 mb-4">
+		<div class="col-md-6 col-lg-3"><a class="text-decoration-none" asp-controller="Projects" asp-action="Index"><div class="card stat-card"><div class="card-body"><h6>Projects</h6><h3>@Model.TotalProjects</h3></div></div></a></div>
+		<div class="col-md-6 col-lg-3"><a class="text-decoration-none" asp-controller="Documents" asp-action="Index"><div class="card stat-card"><div class="card-body"><h6>Documents</h6><h3>@Model.TotalDocuments</h3></div></div></a></div>
+		<div class="col-md-6 col-lg-3"><a class="text-decoration-none" asp-controller="Videos" asp-action="Index"><div class="card stat-card"><div class="card-body"><h6>Videos</h6><h3>@Model.TotalVideos</h3></div></div></a></div>
+		<div class="col-md-6 col-lg-3"><a class="text-decoration-none" asp-controller="Scripts" asp-action="Index"><div class="card stat-card"><div class="card-body"><h6>Scripts</h6><h3>@Model.TotalScripts</h3></div></div></a></div>
+		@if (User.IsInRole("SuperAdmin"))
+		{
+			<div class="col-md-6 col-lg-3"><a class="text-decoration-none" asp-controller="Users" asp-action="Index"><div class="card stat-card"><div class="card-body"><h6>Users</h6><h3>@Model.TotalUsers</h3></div></div></a></div>
+		}
+	</div>
+}
+
+<div class="card shadow-sm mb-4">
+	<div class="card-header">Quick Actions</div>
+	<div class="card-body d-flex flex-wrap justify-content-center gap-2">
+		<a class="btn btn-outline-primary" asp-controller="Projects" asp-action="Index">Projects</a>
+		@if (!isUserOnly)
+		{
+			<a class="btn btn-outline-primary" asp-controller="Dashboard" asp-action="UploadCenter">Upload</a>
+		}
+		@if (isUserOnly)
+		{
+
+		}
+		<form asp-controller="Account" asp-action="Logout" method="post" class="d-inline">
+			@Html.AntiForgeryToken()
+			<button class="btn btn-outline-danger" type="submit">Logout</button>
+		</form>
+		@if (User.IsInRole("SuperAdmin"))
+		{
+			<a class="btn btn-outline-secondary" asp-controller="Users" asp-action="Index">User Management</a>
+			<a class="btn btn-outline-secondary" asp-controller="Users" asp-action="Create">Create User/Admin</a>
+		}
+		@if (User.IsInRole("Admin"))
+		{
+
+		}
+	</div>
+</div>
+
+<div class="row g-3">
+	@if (User.IsInRole("SuperAdmin"))
+	{
+		<div class="col-12">
+			<div class="alert alert-info mb-0">
+				Recent Uploads and Recent Activities are available in <strong>Database</strong> section only.
+				<a asp-controller="Dashboard" asp-action="Database" class="ms-1">Open Database</a>
+			</div>
+		</div>
+	}
+</div>

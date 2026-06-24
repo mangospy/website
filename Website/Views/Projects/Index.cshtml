@@ -1,0 +1,50 @@
+@model List<Website.Models.Project>
+@{
+	ViewData["Title"] = "Projects";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+	<h2>Projects</h2>
+	<div class="d-flex gap-2">
+		<a class="btn btn-outline-secondary" asp-controller="Dashboard" asp-action="Index">Back to Dashboard</a>
+		@if (User.IsInRole("SuperAdmin") || User.IsInRole("Admin"))
+		{
+			<a class="btn btn-primary" asp-action="Create">Create Project</a>
+		}
+	</div>
+</div>
+
+<form method="get" class="row g-2 mb-3">
+	<div class="col-md-4"><input class="form-control" name="q" value="@ViewBag.Query" placeholder="Search by name, code, tags" /></div>
+	<div class="col-md-3"><input class="form-control" name="status" value="@ViewBag.Status" placeholder="Status" /></div>
+	<div class="col-md-2 form-check mt-2 ms-2">
+		<input class="form-check-input" type="checkbox" name="archived" value="true" @(ViewBag.Archived ? "checked" : "") />
+		<label class="form-check-label">Archived</label>
+	</div>
+	<div class="col-md-2"><button class="btn btn-outline-primary" type="submit">Filter</button></div>
+</form>
+
+<table class="table table-striped">
+	<thead><tr><th>Name</th><th>Code</th><th>Status</th><th>Dates</th><th>Actions</th></tr></thead>
+	<tbody>
+	@foreach (var p in Model)
+	{
+		<tr>
+			<td>@p.Name</td>
+			<td>@p.Code</td>
+			<td>@p.Status</td>
+			<td>@(p.StartDate?.ToShortDateString()) - @(p.EndDate?.ToShortDateString())</td>
+			<td>
+				<a class="btn btn-sm btn-outline-secondary" asp-action="Details" asp-route-id="@p.Id">Details</a>
+				@if (User.IsInRole("SuperAdmin") || User.IsInRole("Admin"))
+				{
+					<a class="btn btn-sm btn-outline-success" asp-controller="Dashboard" asp-action="UploadCenter" asp-route-projectId="@p.Id">Upload</a>
+					<a class="btn btn-sm btn-outline-primary" asp-action="Edit" asp-route-id="@p.Id">Edit</a>
+					<form asp-action="Archive" asp-route-id="@p.Id" method="post" class="d-inline">@Html.AntiForgeryToken()<button class="btn btn-sm btn-outline-warning">Archive</button></form>
+					<form asp-action="Delete" asp-route-id="@p.Id" method="post" class="d-inline" onsubmit="return confirm('Delete this project?');">@Html.AntiForgeryToken()<button class="btn btn-sm btn-outline-danger">Delete</button></form>
+				}
+			</td>
+		</tr>
+	}
+	</tbody>
+</table>

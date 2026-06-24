@@ -1,0 +1,41 @@
+@using Website.Data
+@{
+	var isAuth = User.Identity?.IsAuthenticated == true;
+	var isSuperAdmin = User.IsInRole(DbSeeder.SuperAdminRole);
+	var isAdmin = User.IsInRole(DbSeeder.AdminRole);
+}
+
+<ul class="navbar-nav me-auto mb-2 mb-lg-0">
+	@if (isAuth)
+	{
+		<li class="nav-item"><a class="nav-link" asp-controller="Dashboard" asp-action="Index">Dashboard</a></li>
+		<li class="nav-item"><a class="nav-link" asp-controller="Projects" asp-action="Index">Projects</a></li>
+
+		@if (isSuperAdmin)
+		{
+			<li class="nav-item"><a class="nav-link" asp-controller="Users" asp-action="Index">User Management</a></li>
+		}
+
+		@if (isSuperAdmin)
+		{
+			<li class="nav-item"><a class="nav-link" asp-controller="Dashboard" asp-action="Database">Database</a></li>
+		}
+	}
+</ul>
+
+<ul class="navbar-nav ms-auto">
+	@if (isAuth)
+	{
+		<li class="nav-item"><a class="nav-link" asp-controller="Account" asp-action="ChangePassword">Change Password</a></li>
+		<li class="nav-item">
+			<form asp-controller="Account" asp-action="Logout" method="post" class="d-inline">
+				@Html.AntiForgeryToken()
+				<button class="btn btn-link nav-link" type="submit">Logout</button>
+			</form>
+		</li>
+	}
+	else
+	{
+		<li class="nav-item"><a class="nav-link" asp-controller="Account" asp-action="Login">Login</a></li>
+	}
+</ul>

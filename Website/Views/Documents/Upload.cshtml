@@ -1,0 +1,47 @@
+@{
+	ViewData["Title"] = "Upload Document";
+	var projects = ViewBag.Projects as List<Website.Models.Project> ?? new();
+	var selectedProjectId = ViewBag.ProjectId as int?;
+	var selectedProject = selectedProjectId.HasValue ? projects.FirstOrDefault(p => p.Id == selectedProjectId.Value) : null;
+}
+
+<h2>Upload Document</h2>
+<div class="mb-3">
+	<a class="btn btn-outline-secondary" asp-controller="Dashboard" asp-action="Index">Back to Dashboard</a>
+</div>
+<div class="card shadow-sm">
+	<div class="card-body">
+		<form method="post" enctype="multipart/form-data">
+			@Html.AntiForgeryToken()
+			<div asp-validation-summary="ModelOnly" class="text-danger"></div>
+			<div class="mb-3">
+				<label class="form-label">Project</label>
+				@if (selectedProjectId.HasValue && selectedProject is not null)
+				{
+					<input type="hidden" name="projectId" value="@selectedProjectId" />
+					<input class="form-control" value="@selectedProject.Name" readonly />
+				}
+				else
+				{
+					<select class="form-select" name="projectId" required>
+						<option value="">Select Project</option>
+						@foreach (var p in projects)
+						{
+							if (selectedProjectId == p.Id)
+							{
+								<option value="@p.Id" selected>@p.Name</option>
+							}
+							else
+							{
+								<option value="@p.Id">@p.Name</option>
+							}
+						}
+					</select>
+				}
+			</div>
+			<div class="mb-3"><label class="form-label">Title</label><input class="form-control" name="title" required /></div>
+			<div class="mb-3"><label class="form-label">File</label><input class="form-control" name="file" type="file" required /></div>
+			<button class="btn btn-primary" type="submit">Upload</button>
+		</form>
+	</div>
+</div>

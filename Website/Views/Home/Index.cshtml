@@ -1,0 +1,18 @@
+﻿@{
+    ViewData["Title"] = "Welcome";
+}
+
+<div class="p-5 mb-4 bg-light rounded-3 shadow-sm">
+    <div class="container-fluid py-2">
+        <h1 class="display-6">Project Knowledge Management Portal</h1>
+        <p class="col-md-10 fs-5">A centralized repository for projects, documents, videos, and scripts with role-based access and activity tracking.</p>
+        @if (User.Identity?.IsAuthenticated == true)
+        {
+            <a class="btn btn-primary btn-lg" asp-controller="Dashboard" asp-action="Index">Go to Dashboard</a>
+        }
+        else
+        {
+            <a class="btn btn-primary btn-lg" asp-controller="Account" asp-action="Login">Login</a>
+        }
+    </div>
+</div>

@@ -1,0 +1,14 @@
+@model Website.Models.Project
+@{
+	ViewData["Title"] = "Create Project";
+}
+
+<h2>Create Project</h2>
+<div class="mb-3">
+	<a class="btn btn-outline-secondary" asp-controller="Dashboard" asp-action="Index">Back to Dashboard</a>
+</div>
+<partial name="_ProjectForm" model="Model" />
+
+@section Scripts {
+	<partial name="_ValidationScriptsPartial" />
+}

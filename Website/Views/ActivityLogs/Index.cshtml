@@ -1,0 +1,27 @@
+@model List<Website.Models.ActivityLog>
+@{
+	ViewData["Title"] = "Activity Logs";
+}
+
+<h2>Activity Logs</h2>
+<form method="get" class="row g-2 mb-3">
+	<div class="col-md-4"><input class="form-control" name="q" value="@ViewBag.Query" placeholder="Search logs" /></div>
+	<div class="col-md-2"><button class="btn btn-outline-primary" type="submit">Search</button></div>
+</form>
+
+<table class="table table-striped table-sm">
+	<thead><tr><th>Time</th><th>User</th><th>Action</th><th>Entity</th><th>Details</th><th>IP</th></tr></thead>
+	<tbody>
+	@foreach (var item in Model)
+	{
+		<tr>
+			<td>@item.OccurredAtUtc.ToLocalTime()</td>
+			<td>@(item.User?.Email ?? item.UserId)</td>
+			<td>@item.Action</td>
+			<td>@item.EntityType (@item.EntityId)</td>
+			<td>@item.Details</td>
+			<td>@item.IpAddress</td>
+		</tr>
+	}
+	</tbody>
+</table>
